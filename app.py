@@ -365,8 +365,8 @@ def render_ego_graph(node_idx, data, probs, depth, top_k):
                 size=node_sizes,
                 cmin=0, cmax=1,
                 colorbar=dict(
-                    thickness=12, title="Fraud Prob",
-                    titlefont=dict(color="#8A9BB5"),
+                    thickness=12,
+                    title=dict(text="Fraud Prob", font=dict(color="#8A9BB5")),
                     tickfont=dict(color="#8A9BB5"),
                 ),
                 line=dict(width=2, color="#E84855" if node_idx in G.nodes() else "#3A4050"),
@@ -376,7 +376,7 @@ def render_ego_graph(node_idx, data, probs, depth, top_k):
         fig = go.Figure(data=[edge_trace, node_trace])
         fig.update_layout(
             title=f"Ego-Graph (depth={depth}) around node {node_idx}",
-            titlefont=dict(color="#E8ECEF"),
+            title_font=dict(color="#E8ECEF"),
             showlegend=False,
             hovermode="closest",
             margin=dict(l=10, r=10, t=40, b=10),
