@@ -449,11 +449,7 @@ def render_fraud_ring(node_idx, data, probs, model, cfg):
     try:
         from src.explain import FraudRingExplainer
 
-        # Need attention weights — run forward
-        with torch.no_grad():
-            _, ps = model(data.x, data.edge_attr.new_zeros(1, 1)[:0],  # pass dummy
-                          data.edge_index, data.edge_attr)
-        # Actually do a proper forward pass
+        # Run forward to populate attention maps (dtype guard is inside model.forward)
         with torch.no_grad():
             _, ps = model(data.x, data.edge_index, data.edge_attr)
 

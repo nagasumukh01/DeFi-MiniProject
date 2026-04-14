@@ -386,6 +386,10 @@ class ETGT_FRD(nn.Module):
         logits : (N, num_classes)
         probs  : (N, num_classes)  (softmax)
         """
+        # Always ensure float32 — data.x may be loaded as int64 from CSV
+        x         = x.float()
+        edge_attr = edge_attr.float()
+
         h = self.input_proj(x)
 
         for layer in self.layers:
